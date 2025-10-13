@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noah Portfolio</title>
+
+  <!--
+    - favicon
+  -->
+  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
+
+  <!--
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!--
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!--
+    - vercel analytics
+  -->
+  <script defer src="https://cdn.vercel-insights.com/v1/script.debug.js"></script>
+
+  <!--
+    - google adsense
+  -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4998848279992778"
+     crossorigin="anonymous"></script>
+
+  <style>
+    /* General Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #000000;
+      color: #FFFFFF;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    
+    main {
+      display: flex;
+      min-height: 100vh;
+    }
+    
+    .sidebar {
+      width: 350px;
+      background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 100;
+      padding: 0;
+      border-right: 1px solid #333;
+    }
+    
+    .sidebar-info {
+      background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+      border: 3px solid #FFD700;
+      border-radius: 20px;
+      padding: 30px 25px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(255, 215, 0, 0.2);
+      margin: 15px;
+    }
+    
+    .sidebar-info::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+      border-radius: 20px 20px 0 0;
+    }
+    
+    .sidebar-info::after {
+      content: 'PROFESSIONAL PORTFOLIO';
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 0.6rem;
+      color: #FFD700;
+      font-weight: 700;
+      letter-spacing: 1px;
+      opacity: 0.7;
+    }
+    
+    .business-card-layout {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .avatar-box {
+      width: 80px;
+      height: 80px;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 3px solid #FFD700;
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+    
+    .avatar-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+    }
+    
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    
+    .info-content {
+      flex: 1;
+      text-align: left;
+    }
+    
+    .info-content .name {
+      color: #FFD700;
+      font-size: 1.3rem;
+      margin: 0 0 5px 0;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+    
+    .info-content .title {
+      color: #ccc;
+      font-size: 0.8rem;
+      margin: 0;
+      font-weight: 400;
+      line-height: 1.3;
+      opacity: 0.9;
+    }
+    
+    .business-card-footer {
+      text-align: center;
+      padding-top: 15px;
+      border-top: 1px solid #333;
+      margin-top: 15px;
+    }
+    
+    .business-card-footer .tagline {
+      color: #FFD700;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    
+    .info_more-btn {
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      margin-top: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: fit-content;
+    }
+    
+    .info_more-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+      background: linear-gradient(135deg, #FFA500, #FFD700);
+    }
+    
+    .info_more-btn ion-icon {
+      font-size: 1rem;
+      transition: transform 0.3s ease;
+    }
+    
+    .sidebar-info_more {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    
+    .sidebar-info_more.active {
+      max-height: 300px;
+    }
+    
+    .sidebar-info_more {
+      background: #0f0f0f;
+      border: 2px solid #FFD700;
+      border-top: none;
+      border-radius: 0 0 15px 15px;
+      margin: 0 -30px -30px;
+      padding: 25px 30px 30px;
+    }
+    
+    .sidebar-info_more.active {
+      box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    .contacts-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin: 0 0 15px 0;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1a1a1a, #111111);
+      border: 2px solid #333;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .contact-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #FFD700;
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .contact-item:hover {
+      background: linear-gradient(135deg, #222, #1a1a1a);
+      border: 2px solid #FFD700;
+      transform: translateX(3px);
+    }
+    
+    .contact-item:hover::before {
+      transform: scaleY(1);
+    }
+    
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+    
+    .icon-box ion-icon {
+      color: #000;
+      font-size: 1.2rem;
+    }
+    
+    .contact-info {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+    
+    .contact-info .contact-title {
+      color: #888;
+      font-size: 0.7rem;
+      margin: 0 0 3px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+    
+    .contact-link {
+      color: #FFD700;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .contact-link:hover {
+      color: #FFA500;
+    }
+    
+    .separator {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #FFD700, transparent);
+      margin: 15px 0;
+      border-radius: 1px;
+    }
+    
+    .main-content {
+      flex: 1;
+      margin-left: 350px;
+      width: calc(100% - 350px);
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: #FFD700;
+      animation: fadeInTop 1s ease-in-out;
+    }
+
+    @keyframes fadeInTop {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn {
+      background-color: #FFD700;
+      color: #000000;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 10px #FFD700;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 50px 20px;
+      background-color: #111111;
+      color: #FFFFFF;
+    }
+
+    .hero h1 {
+      animation: glowingGold 2s infinite;
+    }
+
+    @keyframes glowingGold {
+      0% {
+        text-shadow: 0 0 5px #FFD700, 0 0 10px #FFD700;
+      }
+
+      50% {
+        text-shadow: 0 0 20px #FFD700, 0 0 30px #FFD700;
+      }
+
+      100% {
+        text-shadow: 0 0 5px #FFD700, 0 0 10px #FFD700;
+      }
+    }
+
+    /* About Section */
+    #about {
+      padding: 50px 20px;
+      background-color: #000000;
+      color: #FFFFFF;
+      animation: slideUp 1s ease-in-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Skills Section */
+    #skills {
+      padding: 80px 20px;
+      background-color: #111111;
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    #skills h2 {
+      font-size: 2.5rem;
+      margin-bottom: 60px;
+      text-shadow: 0 0 20px #FFD700;
+    }
+
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      perspective: 1000px;
+    }
+
+    /* 3D Flip Card Container */
+    .skill-card {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .skill-card.flipped {
+      transform: rotateY(180deg);
+      filter: drop-shadow(0 10px 30px rgba(255, 215, 0, 0.4));
+    }
+
+    /* Card Faces */
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+      border: 2px solid #FFD700;
+    }
+
+    /* Front Face */
+    .card-front {
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+      color: #FFD700;
+    }
+
+    /* Back Face */
+    .card-back {
+      background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+      color: #000000;
+      transform: rotateY(180deg);
+    }
+
+    /* Icon Styling */
+    .skill-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      animation: iconGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes iconGlow {
+      0% {
+        text-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700, 0 0 30px #FFD700;
+        transform: scale(1);
+      }
+      100% {
+        text-shadow: 0 0 20px #FFD700, 0 0 30px #FFD700, 0 0 40px #FFD700;
+        transform: scale(1.1);
+      }
+    }
+
+    /* Skill Title */
+    .skill-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    /* Skill Description */
+    .skill-description {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      text-align: center;
+      margin: 0;
+      font-weight: 500;
+      overflow: hidden;
+      white-space: nowrap;
+      width: 0;
+      animation: none;
+    }
+
+    .skill-card.flipped .skill-description {
+      white-space: normal;
+      width: 100%;
+      animation: typewriter 2s steps(40) forwards;
+    }
+
+    @keyframes typewriter {
+      0% { width: 0; }
+      100% { width: 100%; }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+      .skills-container {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        font-size: 14px;
+      }
+      
+      .hero {
+        padding: 30px 15px;
+      }
+      
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      #about, #skills, #portfolio, #services, #contact {
+        padding: 40px 15px;
+      }
+      
+      .skills-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        max-width: 350px;
+      }
+      
+      .skill-card {
+        height: 160px;
+      }
+      
+      .skill-icon {
+        font-size: 2.2rem;
+      }
+      
+      .skill-title {
+        font-size: 1rem;
+      }
+      
+      .skill-description {
+        font-size: 0.85rem;
+        padding: 0 10px;
+      }
+      
+      .envelope-container {
+        width: 250px;
+        height: 150px;
+      }
+      
+      .profile-picture img {
+        width: 60px !important;
+        height: 60px !important;
+      }
+      
+      main {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        width: 100%;
+        position: relative;
+        height: auto;
+        padding: 0;
+      }
+      
+      .sidebar-info {
+        padding: 25px 20px;
+        margin: 10px;
+      }
+      
+      .business-card-layout {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+      }
+      
+      .avatar-box {
+        width: 100px;
+        height: 100px;
+      }
+      
+      .info-content {
+        text-align: center;
+      }
+      
+      .info-content .name {
+        font-size: 1.2rem;
+      }
+      
+      .info-content .title {
+        font-size: 0.75rem;
+      }
+      
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .skills-container {
+        max-width: 280px;
+      }
+      
+      .skill-card {
+        height: 140px;
+      }
+      
+      .skill-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+      }
+      
+      .skill-title {
+        font-size: 0.9rem;
+      }
+      
+      .skill-description {
+        font-size: 0.8rem;
+      }
+      
+      .envelope-container {
+        width: 200px;
+        height: 120px;
+      }
+      
+      form {
+        padding: 20px;
+      }
+      
+      input, textarea {
+        padding: 10px;
+      }
+    }
+
+    /* Portfolio Section */
+    #portfolio {
+      padding: 50px 20px;
+      background-color: #000000;
+      color: #FFFFFF;
+    }
+
+    .portfolio-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    @media (max-width: 768px) {
+      .portfolio-gallery {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+      }
+    }
+
+    .portfolio-gallery div {
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .portfolio-gallery div:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px #FFD700;
+    }
+
+    /* Services Section */
+    #services {
+      padding: 50px 20px;
+      background-color: #111111;
+      color: #FFFFFF;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin: 10px 0;
+    }
+
+    /* Contact Section */
+    #contact {
+      padding: 50px 20px;
+      background-color: #000000;
+      color: #FFFFFF;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+
+    input,
+    textarea {
+      padding: 12px;
+      border: 2px solid #FFD700;
+      border-radius: 5px;
+      transition: box-shadow 0.3s;
+      color: #000000;
+      background-color: #FFFFFF;
+    }
+
+    input:focus,
+    textarea:focus {
+      box-shadow: 0 0 10px #FFD700;
+      outline: none;
+    }
+
+    button {
+      background-color: #FFD700;
+      color: #000000;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #FFD700;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #111111;
+      color: #FFD700;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background-color: #000000;
+      padding: 10px;
+      z-index: 1000;
+    }
+
+    .navbar a {
+      color: #FFD700;
+      text-decoration: none;
+      padding: 10px;
+      transition: border-bottom 0.3s;
+    }
+
+    .navbar a:hover {
+      border-bottom: 2px solid #FFD700;
+    }
+
+    /* Two-Door Envelope Styles */
+    .envelope-container {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      perspective: 1000px;
+      margin: auto;
+      text-align: center;
+      background: #FFD700;
+      border-radius: 10px;
+    }
+
+    .envelope-door {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background: #FFD700;
+      transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 2px solid #000;
+    }
+
+    .envelope-door.left {
+      left: 0;
+      border-radius: 10px 0 0 10px;
+      transform-origin: left center;
+    }
+
+    .envelope-door.right {
+      right: 0;
+      border-radius: 0 10px 10px 0;
+      transform-origin: right center;
+    }
+
+    .envelope-container.open .envelope-door.left {
+      transform: rotateY(-120deg);
+    }
+
+    .envelope-container.open .envelope-door.right {
+      transform: rotateY(120deg);
+    }
+
+    .envelope-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.5s ease 0.3s;
+    }
+
+    .envelope-container.open .envelope-content {
+      opacity: 1;
+    }
+
+    .profile-picture {
+      width: 100px;
+      height: 100px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .profile-picture img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+    }
+
+    .facebook-link {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: #3b5998;
+      color: #FFFFFF;
+      padding: 5px 10px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 12px;
+      transition: background 0.3s;
+    }
+
+    .facebook-link:hover {
+      background: #2d4373;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Main Content -->
+  <main>
+    <!-- Sidebar -->
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-info">
+        <div class="business-card-layout">
+          <figure class="avatar-box">
+            <img src="./assets/images/Fcaebook (1).jpg" alt="Abbeywell Noah">
+          </figure>
+          <div class="info-content">
+            <h1 class="name" title="Abbeywell Noah">Abbeywell Noah</h1>
+            <p class="title">Multi-talented Creative Professional</p>
+          </div>
+        </div>
+        <div class="business-card-footer">
+          <p class="tagline">Excellence in Every Project</p>
+        </div>
+        <button class="info_more-btn" data-sidebar-btn>
+          <span>Show Contacts</span>
+          <ion-icon name="chevron-down"></ion-icon>
+        </button>
+      </div>
+      <div class="sidebar-info_more">
+        <div class="separator"></div>
+        <ul class="contacts-list">
+          <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Email</p>
+              <a href="mailto:abbeyayo53@gmail.com" class="contact-link">abbeyayo53@gmail.com</a>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="phone-portrait-outline"></ion-icon>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Phone</p>
+              <a href="tel:09046456469" class="contact-link">09046456469</a>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="logo-whatsapp"></ion-icon>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">WhatsApp</p>
+              <a href="https://wa.me/2349046456469" class="contact-link">Chat on WhatsApp</a>
+            </div>
+          </li>
+        </ul>
+        <div class="separator"></div>
+      </div>
+    </aside>
+    <!-- Main Content Sections -->
+    <div class="main-content">
+      <!-- Hero Section -->
+      <section id="home">
+        <div class="hero">
+          <h1>Abbeywell Noah</h1>
+          <p>Multi-talented Creative Professional</p>
+          <a href="#contact" class="btn">Hire Me</a>
+        </div>
+      </section>
+      <!-- About Section -->
+      <section id="about">
+        <h2>About Me</h2>
+        <p>I’m Abbeywell Noah, a creative professional with a passion for blending art, technology, and human connection. My journey spans across graphic design, video editing, cinema projection, advertising, web development, and life coaching — giving me a unique ability to tell stories visually, build impactful brands, and inspire personal growth.</p>
+        <p>Driven by creativity and purpose, I approach every project with innovation, attention to detail, and a commitment to excellence. Whether I’m designing a brand identity, editing a compelling video, or guiding someone through transformation, my mission is simple: to create work that inspires, connects, and makes a difference.</p>
+      </section>
+      <!-- Skills Section -->
+      <section id="skills">
+        <h2>My Skills</h2>
+        <div class="skills-container">
+          <!-- Graphic Designer Card -->
+          <div class="skill-card">
+            <div class="card-face card-front">
+              <div class="skill-icon">🎨</div>
+              <h3 class="skill-title">Graphic Designer</h3>
+            </div>
+            <div class="card-face card-back">
+              <p class="skill-description">Expert in Adobe Creative Suite, brand identity design, logo creation, print design, and digital graphics. 5+ years creating visual solutions for diverse clients.</p>
+            </div>
+          </div>
+          
+          <!-- Video Editor Card -->
+          <div class="skill-card">
+            <div class="card-face card-front">
+              <div class="skill-icon">🎬</div>
+              <h3 class="skill-title">Video Editor</h3>
+            </div>
+            <div class="card-face card-back">
+              <p class="skill-description">Proficient in Premiere Pro, After Effects, and DaVinci Resolve. Specializing in storytelling, motion graphics, color correction, and audio synchronization.</p>
+            </div>
+          </div>
+          
+          <!-- Cinema Projectionist Card -->
+          <div class="skill-card">
+            <div class="card-face card-front">
+              <div class="skill-icon">🎥</div>
+              <h3 class="skill-title">Cinema Projectionist</h3>
+            </div>
+            <div class="card-face card-back">
+              <p class="skill-description">Certified in digital and film projection systems, theater operations, sound engineering, and audience experience management in cinema environments.</p>
+            </div>
+          </div>
+          
+          <!-- Advertiser Card -->
+          <div class="skill-card">
+            <div class="card-face card-front">
+              <div class="skill-icon">📢</div>
+              <h3 class="skill-title">Advertiser</h3>
+            </div>
+            <div class="card-face card-back">
+              <p class="skill-description">Strategic campaign development, market research, brand positioning, social media advertising, and ROI-focused marketing solutions for businesses.</p>
+            </div>
+          </div>
+          
+          <!-- Web Developer Card -->
+          <div class="skill-card">
+            <div class="card-face card-front">
+              <div class="skill-icon">💻</div>
+              <h3 class="skill-title">Web Developer</h3>
+            </div>
+            <div class="card-face card-back">
+              <p class="skill-description">Full-stack development with HTML5, CSS3, JavaScript, React, and backend technologies. Creating responsive, SEO-optimized, and user-friendly websites.</p>
+            </div>
+          </div>
+          
+          <!-- Life Coach Card -->
+          <div class="skill-card">
+            <div class="card-face card-front">
+              <div class="skill-icon">🌟</div>
+              <h3 class="skill-title">Life Coach</h3>
+            </div>
+            <div class="card-face card-back">
+              <p class="skill-description">Certified life coach specializing in goal setting, mindset transformation, career transitions, and personal development strategies for lasting change.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Portfolio Section -->
+      <section id="portfolio">
+        <h2>Portfolio</h2>
+        <div class="portfolio-gallery">
+          <!-- Portfolio items will go here -->
+        </div>
+      </section>
+      <!-- Services Section -->
+      <section id="services">
+        <h2>Services</h2>
+        <ul>
+          <li>Branding</li>
+          <li>Advertising</li>
+          <li>Website Design</li>
+          <li>Personal Coaching</li>
+          <li>Film Projection Consultancy</li>
+        </ul>
+      </section>
+      <!-- Contact Section -->
+      <section id="contact">
+        <h2>Contact</h2>
+        <form id="contactForm" action="https://formspree.io/f/mwpbkegw" method="POST">
+          <input type="hidden" name="_subject" value="New Portfolio Contact Message">
+          <input type="hidden" name="_replyto" value="abbeyayo53@gmail.com">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <input type="email" name="email" placeholder="Your Email" required>
+          <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </section>
+      <!-- Envelope Section -->
+      <section id="envelope-section">
+        <div class="envelope-container">
+          <!-- Left Door -->
+          <div class="envelope-door left" id="leftDoor">
+            <span style="color: #000; font-weight: bold;">Click</span>
+          </div>
+          
+          <!-- Right Door -->
+          <div class="envelope-door right" id="rightDoor">
+            <span style="color: #000; font-weight: bold;">Me</span>
+          </div>
+          
+          <!-- Envelope Content -->
+          <div class="envelope-content">
+            <div class="profile-picture" id="profile-picture">
+              <img src="./assets/images/Fcaebook (1).jpg" alt="Profile Picture" style="width: 80px; height: 80px; border-radius: 50%;">
+              <a href="https://www.facebook.com/abbeywell.noah/" class="facebook-link" target="_blank">Facebook</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+      <p>&copy; 2025 Abbeywell Noah. All rights reserved.</p>
+      <p>Multi-talented Creative Professional | Graphic Designer | Video Editor | Web Developer | Life Coach</p>
+    </div>
+  </footer>
+
+  <!--
+    - custom js link
+  -->
+  <script src="./assets/js/script.js"></script>
+
+  <!--
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+  <script>
+    // Smooth Scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Two-Door Envelope Animation
+    const leftDoor = document.getElementById('leftDoor');
+    const rightDoor = document.getElementById('rightDoor');
+    const envelopeContainer = document.querySelector('.envelope-container');
+
+    function toggleEnvelope() {
+      envelopeContainer.classList.toggle('open');
+    }
+
+    leftDoor.addEventListener('click', toggleEnvelope);
+    rightDoor.addEventListener('click', toggleEnvelope);
+
+    // Skill Cards Click Animation
+    document.querySelectorAll('.skill-card').forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('flipped');
+      });
+    });
+
+    // Show Contacts Button Functionality
+    const showContactsBtn = document.querySelector('[data-sidebar-btn]');
+    const contactsSection = document.querySelector('.sidebar-info_more');
+    const chevronIcon = showContactsBtn.querySelector('ion-icon');
+    
+    showContactsBtn.addEventListener('click', () => {
+      contactsSection.classList.toggle('active');
+      const isActive = contactsSection.classList.contains('active');
+      
+      showContactsBtn.querySelector('span').textContent = isActive ? 'Hide Contacts' : 'Show Contacts';
+      chevronIcon.style.transform = isActive ? 'rotate(180deg)' : 'rotate(0deg)';
+    });
+
+    // Contact Form Functionality
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const formData = new FormData(this);
+      
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
+      
+      // Send to Formspree
+      fetch(this.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      }).then(response => {
+        if (response.ok) {
+          alert(`Thank you ${formData.get('name')}! Your message has been sent successfully. I'll get back to you soon.`);
+          this.reset();
+        } else {
+          throw new Error('Network response was not ok');
+        }
+      }).catch(error => {
+        alert('There was an issue sending your message. Please try again or contact me directly.');
+        console.error('Form submission error:', error);
+      }).finally(() => {
+        submitBtn.textContent = 'Send Message';
+        submitBtn.disabled = false;
+      });
+    });
+  </script>
+
+</body>
+
+</html>
